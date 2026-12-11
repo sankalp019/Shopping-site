@@ -1,7 +1,7 @@
 const products = [
- {name:'Silk Column Dress',price:18900,image:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=300&q=80'},
- {name:'Structured Leather Tote',price:43400,image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=300&q=80'},
- {name:'Campaign Tailored Look',price:0,image:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=300&q=80'}
+ {name:'Silk Column Dress',image:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=300&q=80'},
+ {name:'Structured Leather Tote',image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=300&q=80'},
+ {name:'Campaign Tailored Look',image:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=300&q=80'}
 ];
 let bag = JSON.parse(localStorage.getItem('elora-bag') || '[]');
 const drawer=document.getElementById('bag-drawer'), overlay=document.getElementById('overlay');
@@ -12,9 +12,8 @@ function renderBag(){
  document.getElementById('drawer-count').textContent='('+count+')';
  const items=document.getElementById('bag-items');
  if(!bag.length){items.innerHTML='<p class="empty-bag">Your bag is currently empty.</p>'}
- else{items.innerHTML=bag.map((p,i)=>'<div class="bag-row"><img src="'+p.image+'" alt=""><div><h3>'+p.name+'</h3><p>'+(p.price?money(p.price):'Look details on request')+'</p><p>Quantity: '+p.qty+'</p><button data-remove="'+i+'">REMOVE</button></div></div>').join('')}
- const total=bag.reduce((s,p)=>s+p.price*p.qty,0);
- document.getElementById('subtotal').textContent=money(total);
+ else{items.innerHTML=bag.map((p,i)=>'<div class="bag-row"><img src="'+p.image+'" alt=""><div><h3>'+p.name+'</h3><p>Price and availability on request</p><p>Quantity: '+p.qty+'</p><button data-remove="'+i+'">REMOVE</button></div></div>').join('')}
+ document.getElementById('subtotal').textContent=count+' '+(count===1?'piece':'pieces');
  localStorage.setItem('elora-bag',JSON.stringify(bag));
 }
 function openBag(){drawer.classList.add('open');overlay.classList.add('open');drawer.setAttribute('aria-hidden','false')}
